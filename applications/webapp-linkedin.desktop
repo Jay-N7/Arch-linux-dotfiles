@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Linkedin
+Comment=Web app
+Exec=chromium --app="https://www.linkedin.com/feed/"
+Icon=/home/archer/.local/share/icons/webapps/linkedin.png
+Categories=Network;WebApp;
+
+
+

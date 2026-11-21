@@ -78,7 +78,7 @@
     "signal": 8,
     "hide-empty-text": true,
     "format": "󰥔 {}",
-    "on-click": "${TERMINAL:-kitty} -e sh -c 'yay -Syu || sudo pacman -Syu; pkill -RTMIN+8 waybar'"
+    "on-click": "kitty -e sh -c 'sudo pacman -Syu; pkill -RTMIN+8 waybar'"
   },
   "power-profiles-daemon": {
     "format": "{icon}",

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Amazon
+Comment=Web app
+Exec=chromium --app="https://www.amazon.in/"
+Icon=/home/archer/.local/share/icons/webapps/amazon.png
+Categories=Network;WebApp;
+
+
+

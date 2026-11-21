@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Word
+Comment=Web app
+Exec=chromium --app="https://word.cloud.microsoft/"
+Icon=/home/archer/.local/share/icons/webapps/word.png
+Categories=Network;WebApp;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SLCM
+Comment=Web app
+Exec=chromium --app="https://maheslcmtech.manipal.edu/s/"
+Icon=/home/archer/.local/share/icons/webapps/slcm.png
+Categories=Network;WebApp;
+
+
+

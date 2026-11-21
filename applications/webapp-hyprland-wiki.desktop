@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Hyprland Wiki
+Comment=Web app
+Exec=chromium --app="https://wiki.hypr.land/Configuring"
+Icon=/home/archer/.local/share/icons/webapps/hyprland-wiki.png
+Categories=Network;WebApp;

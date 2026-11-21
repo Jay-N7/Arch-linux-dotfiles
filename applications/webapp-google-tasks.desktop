@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Google Tasks
+Comment=Web app
+Exec=chromium --app="https://tasks.google.com/tasks/"
+Icon=/home/archer/.local/share/icons/webapps/google-tasks.png
+Categories=Network;WebApp;

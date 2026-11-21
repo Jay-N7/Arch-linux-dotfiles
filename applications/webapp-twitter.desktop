@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Twitter
+Comment=Web app
+Exec=chromium --app="https://x.com/home"
+Icon=/home/archer/.local/share/icons/webapps/twitter.png
+Categories=Network;WebApp;
+

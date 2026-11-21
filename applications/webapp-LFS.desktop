@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LFS
+Comment=Web app
+Exec=chromium --app="https://www.linuxfromscratch.org/lfs/LFS-EDITORS-GUIDE.html"
+Icon=/home/archer/.local/share/icons/webapps/linux.png
+Categories=Network;WebApp;
+
+

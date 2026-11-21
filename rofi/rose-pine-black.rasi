@@ -1,18 +1,18 @@
-/* ~/.config/rofi/rose-pine-black.rasi — Rosé Pine, pitch-black base */
+/* ~/.config/rofi/rose-pine-black.rasi — Monochrome (B&W) version of the Rosé Pine theme; icons keep their colour */
 * {
     base:     #000000;
-    surface:  #1f1d2e;
-    muted:    #6e6a86;
-    subtle:   #908caa;
-    text:     #e0def4;
-    love:     #eb6f92;
-    gold:     #f6c177;
-    rose:     #ebbcba;
-    pine:     #31748f;
-    foam:     #9ccfd8;
-    iris:     #c4a7e7;
-    hl-low:   #21202e;
-    hl-med:   #403d52;
+    surface:  #141414;
+    muted:    #5c5c5c;
+    subtle:   #8f8f8f;
+    text:     #e6e6e6;
+    love:     #ffffff;
+    gold:     #d9d9d9;
+    rose:     #ffffff;
+    pine:     #7a7a7a;
+    foam:     #bfbfbf;
+    iris:     #cccccc;
+    hl-low:   #1a1a1a;
+    hl-med:   #333333;
 
     font:             "JetBrainsMono Nerd Font 11";
     background-color: transparent;
@@ -81,7 +81,7 @@ element-icon {
 element-text {
     text-color:     inherit;
     vertical-align: 0.5;
-    highlight:      bold #c4a7e7;
+    highlight:      bold #ffffff;
 }
 
 mode-switcher { spacing: 4px; }

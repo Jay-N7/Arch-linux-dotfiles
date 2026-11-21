@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Gemini
+Comment=Web app
+Exec=chromium --app="https://gemini.google.com/app?hl=en-IN"
+Icon=/home/archer/.local/share/icons/webapps/gemini.png
+Categories=Network;WebApp;
+
+
+

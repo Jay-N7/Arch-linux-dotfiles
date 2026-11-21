@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Gmail
+Comment=Web app
+Exec=chromium --app="https://gmail.com"
+Icon=/home/archer/.local/share/icons/webapps/gmail.png
+Categories=Network;WebApp;

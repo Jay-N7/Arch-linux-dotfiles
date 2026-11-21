@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=PowerPoint
+Comment=Web app
+Exec=chromium --app="https://powerpoint.cloud.microsoft/?wdOrigin=OFFICEWEBAPPHOME.SHELL"
+Icon=/home/archer/.local/share/icons/webapps/powerpoint.png
+Categories=Network;WebApp;

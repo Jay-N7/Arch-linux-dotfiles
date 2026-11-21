@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Spotify
+Comment=Web app
+Exec=chromium --app="https://spotify.com"
+Icon=/home/archer/.local/share/icons/webapps/spotify.png
+Categories=Network;WebApp;

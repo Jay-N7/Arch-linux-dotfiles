@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LMS
+Comment=Web app
+Exec=chromium --app="https://lighthouse.manipal.edu/d2l/home"
+Icon=/home/archer/.local/share/icons/webapps/lighthouse.png
+Categories=Network;WebApp;
+
+
+

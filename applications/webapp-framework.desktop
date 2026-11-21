@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Framework
+Comment=Web app
+Exec=chromium --app="https://frame.work/"
+Icon=/home/archer/.local/share/icons/webapps/framework.png
+Categories=Network;WebApp;
+
+
+

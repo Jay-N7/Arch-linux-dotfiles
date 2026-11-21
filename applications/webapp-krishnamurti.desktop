@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=JK
+Comment=Web app
+Exec=chromium --app="https://www.krishnamurti.org/#section_topic"
+Icon=/home/archer/.local/share/icons/webapps/krishnamurti.png
+Categories=Network;WebApp;
+

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ArchWiki
+Comment=Web app
+Exec=chromium --app="https://wiki.archlinux.org/title/Main_page"
+Icon=/home/archer/.local/share/icons/webapps/archwiki.png
+Categories=Network;WebApp;
+
+
+

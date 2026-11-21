@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Outlook
+Comment=Web app
+Exec=chromium --app="https://outlook.office.com/mail/"
+Icon=/home/archer/.local/share/icons/webapps/outlook.png
+Categories=Network;WebApp;
+
+

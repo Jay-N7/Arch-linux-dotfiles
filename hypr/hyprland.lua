@@ -8,9 +8,15 @@
 ---- MONITORS ----
 ------------------
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "1.2", })
--- hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1, })
--- hl.monitor({ output = "DP-1", mode = "preferred", position = "1366x0", scale = 1, })
+-- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "2.2", })
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1.2, })
+hl.monitor({ output = "DP-2", mode = "preferred", position = "1366x0", scale = 2.4, })
+-- hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "1366x0", scale = 2.4, })
+
+-- XWayland apps (e.g. OnlyOffice, which only has an X11 backend) can't do fractional scaling:
+-- at scale 1.2 Hyprland would stretch their 1x image and blur it. Show them at native pixels
+-- instead (sharp, but drawn at 1x size) and let each app scale itself (OnlyOffice: 125%).
+hl.config({ xwayland = { force_zero_scaling = true } })
 
 -- hl.monitor({ output = "name", disabled = true })
 -- This is a key-binf written at the bottom for toggling the laptop screen 
@@ -106,17 +112,16 @@ hl.env("VISUAL", "nvim")
 hl.config({
     general = {
         gaps_in  = 6,
-        gaps_out = 12,
-        -- border_size = 1,
+        gaps_out = 18,
         border_size = 2, -- [theme]
         col = {
-            -- active_border   = { colors = {"rgba(eb6f92ff)"}},
-            -- active_border   = { colors = {"rgba(ffffffff)"}},
-            -- active_border   = { colors = {"rgba(e3ecf3ff)", "rgba(00ff99ee)"}, angle = 45 },
             -- [theme] Rosé Pine: iris -> rose gradient on the focused window
-            active_border   = { colors = {"rgba(c4a7e7ff)", "rgba(ebbcbaff)"}, angle = 45 },
+            -- active_border   = { colors = {"rgba(c4a7e7ff)", "rgba(ebbcbaff)"}, angle = 45 },
+            -- [theme] solid light purple, same as kitty / nvim / rofi / glow (#c9b0f0)
+            active_border   = { colors = {"rgba(c9b0f0ff)"} },
             -- inactive_border = "rgba(000000ff)",
-            inactive_border = "rgba(403d52aa)", -- [theme] Rosé Pine highlight-med, faint
+            -- inactive_border = "rgba(403d52aa)", -- [theme] Rosé Pine highlight-med, faint
+            inactive_border = "rgba(333333ff)", -- [theme] neutral grey, same as kitty/nvim inactive borders
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -127,17 +132,15 @@ hl.config({
     },
 
     decoration = {
-        -- rounding       = 0,
-        -- rounding_power = 0,
-        rounding       = 12, -- [theme] same radius as the rofi theme
-        rounding_power = 2,  -- [theme] 2 = normal round corners (valid range is 1-10)
+        -- rounding       = 12, -- [theme] same radius as the rofi theme
+        -- rounding_power = 2,  -- [theme] 2 = normal round corners (valid range is 1-10)
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 0.9,
-        inactive_opacity = 0.9,
+        -- active_opacity   = 0.9,
+        -- inactive_opacity = 0.9,
 
         shadow = {
-            enabled      = true,
+            enabled      = false,
             range        = 12, -- [theme] softer, wider shadow
             render_power = 3,
             color        = "rgba(00000099)", -- [theme]
@@ -329,7 +332,8 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -')
 -- scripts (convert ltere to lua functions)
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/scripts/change_wallpaper.sh"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/scripts/toggle-waybar.sh"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/scripts/change_waybar.sh"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/scripts/toggle-monochrome.sh"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/scripts/ask-ai.sh"))  -- ask AI popup (Codex); press again to close
 
 local state = false
 hl.bind(mainMod .. " + F10", function()
@@ -365,6 +369,7 @@ end)
         hl.bind(mainMod .. " + ALT + Q", hl.dsp.exec_cmd("qutebrowser"))
         hl.bind(mainMod .. " + ALT + F", hl.dsp.exec_cmd("firefox"))
         hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd("nextcloud"))
+        hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("chromium"))
 
 -- this is the alt tab functionality to swich between windows suing the rofi windows list
         hl.bind("ALT + Tab",         hl.dsp.exec_cmd("~/.config/rofi/alttab"))
@@ -474,6 +479,14 @@ hl.window_rule({
 
 -- Custom windows rules 
 hl.window_rule({ match = { class = "thunar" }, float = true })
+hl.window_rule({
+    -- ask-ai popup (~/scripts/ask-ai.sh): small centred floating kitty
+    name   = "ask-ai-popup",
+    match  = { class = "ask-ai" },
+    float  = true,
+    size   = { "monitor_w * 0.48", "monitor_h * 0.42" },
+    center = true,
+})
 hl.window_rule({ match = { class = "blueman-manager" }, float = true })
 hl.window_rule({ match = { class = "calculator" }, float = true })
 -- Direct a specific class (e.g., Spotify) to a named special workspace
@@ -486,7 +499,21 @@ hl.window_rule({
     move = { "monitor_w * 0.02", "monitor_h * 0.05" }
 })
 
+-- TOGGLE FOR MONOCHROME BLACK AND WHITE MODE (NO COLORS)
+-- Grayscale toggle (SUPER + D)
+-- E-ink toggle (SUPER + SHIFT + D): softer blacks/whites + gentle tone curve
+-- Pressing either key while the other shader is on switches straight to it.
+local MONO_SHADER = "/home/archer/.config/hypr/shaders/mono.frag"
+local EINK_SHADER = "/home/archer/.config/hypr/shaders/eink.frag"
+local active_shader = ""
 
+local function toggle_shader(path)
+    active_shader = (active_shader == path) and "" or path
+    hl.config({ decoration = { screen_shader = active_shader } })
+end
+
+hl.bind("SUPER + D",         function() toggle_shader(MONO_SHADER) end)
+hl.bind("SUPER + SHIFT + D", function() toggle_shader(EINK_SHADER) end)
 
 -- local INTERNAL = "eDP-1"
 -- local function external_count()

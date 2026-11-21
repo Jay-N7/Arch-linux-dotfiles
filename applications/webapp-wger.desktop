@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wger
+Comment=Web app
+Exec=chromium --app="http://100.115.107.91/en/dashboard"
+Icon=/home/archer/.local/share/icons/webapps/dumbell.png
+Categories=Network;WebApp;
+

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kavita
+Comment=Web app
+Exec=chromium --app="http://100.66.129.56:5000/home"
+Icon=/home/archer/.local/share/icons/webapps/kavita.png
+Categories=Network;WebApp;
+
+

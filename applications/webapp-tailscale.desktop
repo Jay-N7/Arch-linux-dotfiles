@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tailscale
+Comment=Web app
+Exec=chromium --app="https://console.tailscale.com/admin/machines"
+Icon=/home/archer/.local/share/icons/webapps/tailscale.png
+Categories=Network;WebApp;
+
+
+

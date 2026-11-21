@@ -1,9 +1,12 @@
+/* ~/.config/wlogout/style.css — Monochrome + light purple accent
+ * (same palette as kitty/monochrome-theme.conf). Rosé Pine original: style.css.rosepine.bak */
 window {
     background-color: rgba(0, 0, 0, 0.6);
 }
 button {
-    background-color: #191724;
-    color: #f6c177;
+    background-color: #111111;
+    color: #dcdcdc;
+    border: 2px solid #333333;
     border-radius: 12px;
     margin: 10px;
     padding: 20px;
@@ -14,9 +17,9 @@ button {
 }
 button:hover,
 button:focus {
-    /* background-color: #9ccfd8; */
-    color: #31748f;
-    border: 2px solid #eb6f92;
+    background-color: #1a1a1a;
+    color: #c9b0f0;
+    border: 2px solid #c9b0f0;
 }
 /* ICONS */
 #lock {

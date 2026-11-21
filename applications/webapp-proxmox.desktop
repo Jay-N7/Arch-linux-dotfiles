@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Proxmox
+Comment=Web app
+Exec=chromium --app="https://100.87.34.56:8006/#v1:0:18:4:::::::"
+Icon=/home/archer/.local/share/icons/webapps/proxmox.png
+Categories=Network;WebApp;
+

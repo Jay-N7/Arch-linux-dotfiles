@@ -13,5 +13,11 @@ mv "$WAYBAR_DIR/style.css" "$WAYBAR_DIR/temp_style.css"
 mv "$WAYBAR_DIR/og_style.css" "$WAYBAR_DIR/style.css"
 mv "$WAYBAR_DIR/temp_style.css" "$WAYBAR_DIR/og_style.css"
 
+# Swap rofi theme (colour <-> monochrome); rofi reads it fresh on next launch
+ROFI_DIR="$HOME/.config/rofi"
+mv "$ROFI_DIR/rose-pine-black.rasi" "$ROFI_DIR/temp_rose-pine-black.rasi"
+mv "$ROFI_DIR/og_rose-pine-black.rasi" "$ROFI_DIR/rose-pine-black.rasi"
+mv "$ROFI_DIR/temp_rose-pine-black.rasi" "$ROFI_DIR/og_rose-pine-black.rasi"
+
 # Reload waybar
 "$HOME/scripts/toggle-waybar.sh"

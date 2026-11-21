@@ -32,11 +32,11 @@ alias nv=nvim
 alias taildrop=' ~/./scripts/taildrop.sh' 
 alias nfz="~/scripts/open_preview_fzf.sh"
 alias v.="nvim ."
-alias ll="exa -l --icons --group-directories-first"
+alias ll="eza -l --icons --group-directories-first"
 alias hw="hyprctl dispatch workspace"
 alias r="ranger"
 alias update-dotfiles="~/scripts/update_arch_repo.sh"
-alias cal="khal calendar"
+alias cal="calcurse"
 alias v="vim"
 alias bat='upower -i $(upower -e | grep BAT) | grep -E "state|percentage|energy-rate|time to"'
 y() {

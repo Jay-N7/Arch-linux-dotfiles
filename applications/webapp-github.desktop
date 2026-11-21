@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=GitHub
+Comment=Web app
+Exec=chromium --app="https://github.com/"
+Icon=/home/archer/.local/share/icons/webapps/github.png
+Categories=Network;WebApp;

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ChatGPT
+Comment=Web app
+Exec=chromium --app="https://chatgpt.com"
+Icon=/home/archer/.local/share/icons/webapps/chatgpt.png
+Categories=Network;WebApp;
+
+

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Neopat
+Comment=Web app
+Exec=chromium --app="https://mit.neopat.ai/placements/drives"
+Icon=/home/archer/.local/share/icons/webapps/neopat.png
+Categories=Network;WebApp;
+
+

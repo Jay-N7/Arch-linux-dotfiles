@@ -1,22 +1,22 @@
-/* ~/.config/waybar/style.css — Rosé Pine, pitch-black base */
+/* ~/.config/waybar/style.css — Monochrome (B&W) version of the Rosé Pine bar */
 @define-color base     #000000;
-@define-color surface  #1f1d2e;
-@define-color overlay  #26233a;
-@define-color muted    #6e6a86;
-@define-color subtle   #908caa;
-@define-color text     #e0def4;
-@define-color love     #eb6f92;
-@define-color gold     #f6c177;
-@define-color rose     #ebbcba;
-@define-color pine     #31748f;
-@define-color foam     #9ccfd8;
-@define-color iris     #c4a7e7;
-@define-color hl_low   #21202e;
-@define-color hl_med   #403d52;
+@define-color surface  #141414;
+@define-color overlay  #1f1f1f;
+@define-color muted    #5c5c5c;
+@define-color subtle   #8f8f8f;
+@define-color text     #e6e6e6;
+@define-color love     #ffffff;
+@define-color gold     #d9d9d9;
+@define-color rose     #ffffff;
+@define-color pine     #7a7a7a;
+@define-color foam     #bfbfbf;
+@define-color iris     #cccccc;
+@define-color hl_low   #1a1a1a;
+@define-color hl_med   #333333;
 
 * {
     font-family: "JetBrainsMono Nerd Font", monospace;
-    font-size: 13px;
+    font-size: 12px;
     min-height: 0;
     border: none;
     border-radius: 0;
@@ -91,3 +91,10 @@ tooltip label { color: @text; }
 #custom-arch:hover { color: @rose; }
 
 #tray { padding: 0; margin: 0; }
+
+/* no colour for alerts in monochrome, so make them bold instead */
+#workspaces button.urgent,
+#battery.warning:not(.charging),
+#battery.critical:not(.charging),
+#power-profiles-daemon.performance { font-weight: bold; }
+#battery.critical:not(.charging)   { background: @text; color: @base; }

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+Comment=Web app
+Exec=chromium --app="https://calendar.google.com/calendar/u/0/r?pli=1"
+Icon=/home/archer/.local/share/icons/webapps/calendar.png
+Categories=Network;WebApp;
+

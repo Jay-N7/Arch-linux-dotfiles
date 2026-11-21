@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Deepseek
+Comment=Web app
+Exec=chromium --app="https://chat.deepseek.com/"
+Icon=/home/archer/.local/share/icons/webapps/deepseek.png
+Categories=Network;WebApp;
+
+
+

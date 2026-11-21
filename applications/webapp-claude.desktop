@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Claude
+Comment=Web app
+Exec=chromium --app="https://claude.ai"
+Icon=/home/archer/.local/share/icons/webapps/claude.png
+Categories=Network;WebApp;

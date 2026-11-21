@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Hotstar
+Comment=Web app
+Exec=chromium --app="https://www.hotstar.com/in/home"
+Icon=/home/archer/.local/share/icons/webapps/hotstar.png
+Categories=Network;WebApp;
+
+
+

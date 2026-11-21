@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Neovim (kitty)
+Exec=kitty -e nvim %F
+Icon=nvim
+MimeType=text/plain;text/markdown;
+NoDisplay=true
