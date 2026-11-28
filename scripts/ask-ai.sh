@@ -17,7 +17,7 @@ EFFORT=low
 if [ "$1" != "--inside" ]; then
     pkill -f -- "kitty --class $CLASS " && exit 0          # open → close it
     exec kitty --class "$CLASS" \
-        -o font_size=11.5 -o cursor_trail=0 -o confirm_os_window_close=0 -o window_padding_width=12 \
+        -o font_size=11.5 -o background_opacity=1 -o cursor_trail=0 -o confirm_os_window_close=0 -o window_padding_width=12 \
         "$0" --inside
 fi
 
@@ -42,8 +42,9 @@ set horizontal-scroll-mode off
 EOF
 export INPUTRC="$TMP/inputrc"
 
-SYS="You are answering in a terminal popup about 100 columns wide. Be concise and direct.
+SYS="Be concise and direct.
 Use markdown (headings, lists, short code blocks with a language tag; avoid wide tables).
+Don't hard-wrap prose: write each paragraph or list item as one line; the terminal wraps it.
 Use web search for anything recent or time-sensitive. Don't read files or run commands; just answer."
 
 GLOW_STYLE="$HOME/.config/glow/ask-ai.json"   # monochrome + purple, matches the kitty theme
@@ -51,9 +52,10 @@ GLOW_STYLE="$HOME/.config/glow/ask-ai.json"   # monochrome + purple, matches the
 render() {
     if command -v glow >/dev/null; then
         # setsid: no controlling tty, so glow can't send colour/cursor queries whose replies
-        # would land in the next prompt as junk; CLICOLOR_FORCE keeps the colours on
+        # would land in the next prompt as junk; CLICOLOR_FORCE keeps the colours on.
+        # -w 0: no hard wrapping, so kitty soft-wraps and the text reflows when the window is resized
         CLICOLOR_FORCE=1 COLORTERM=truecolor setsid -w \
-            glow -s "$GLOW_STYLE" -w "$(( $(tput cols) - 2 ))" "$1" </dev/null 2>/dev/null
+            glow -s "$GLOW_STYLE" -w 0 "$1" </dev/null 2>/dev/null
     else
         sed -E -e "s/\*\*([^*]+)\*\*/${B}\1${R}/g" \
                -e "s/\`([^\`]+)\`/${P}\1${R}/g" \
@@ -69,7 +71,7 @@ with_context() {  # $1 = question → prompt including this popup's earlier Q&A
     fi
 }
 
-printf '%sAsk Anything%s\n\n' "$B" "$R"
+printf '%sHow may I help you sir%s\n\n' "$B" "$R"
 while :; do
     q=
     IFS= read -e -r -p $'\001'"${P}"$'\002'"❯"$'\001'"${R}"$'\002'" " q || exit 0           # Ctrl+D also closes

@@ -11,7 +11,7 @@
 -- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "2.2", })
 hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1.2, })
 hl.monitor({ output = "DP-2", mode = "preferred", position = "1366x0", scale = 2.4, })
--- hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "1366x0", scale = 2.4, })
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "1366x0", scale = 2.4, })
 
 -- XWayland apps (e.g. OnlyOffice, which only has an X11 backend) can't do fractional scaling:
 -- at scale 1.2 Hyprland would stretch their 1x image and blur it. Show them at native pixels
@@ -136,8 +136,8 @@ hl.config({
         -- rounding_power = 2,  -- [theme] 2 = normal round corners (valid range is 1-10)
 
         -- Change transparency of focused and unfocused windows
-        -- active_opacity   = 0.9,
-        -- inactive_opacity = 0.9,
+        -- active_opacity   = 0.8,
+        -- inactive_opacity = 0.8,
 
         shadow = {
             enabled      = false,
@@ -480,12 +480,14 @@ hl.window_rule({
 -- Custom windows rules 
 hl.window_rule({ match = { class = "thunar" }, float = true })
 hl.window_rule({
-    -- ask-ai popup (~/scripts/ask-ai.sh): small centred floating kitty
-    name   = "ask-ai-popup",
-    match  = { class = "ask-ai" },
-    float  = true,
-    size   = { "monitor_w * 0.48", "monitor_h * 0.42" },
-    center = true,
+    -- ask-ai popup (~/scripts/ask-ai.sh): floating, opaque, top-right corner lined up with
+    -- where tiled windows sit (x: gaps_out 18 + border 2; y: waybar 32 + gaps_out 18 + border 2)
+    name    = "ask-ai-popup",
+    match   = { class = "ask-ai" },
+    float   = true,
+    size    = { "monitor_w * 0.48", "monitor_h * 0.42" },
+    move    = { "monitor_w - window_w - 20", "52" },
+    opacity = "1.0 override 1.0 override",
 })
 hl.window_rule({ match = { class = "blueman-manager" }, float = true })
 hl.window_rule({ match = { class = "calculator" }, float = true })
