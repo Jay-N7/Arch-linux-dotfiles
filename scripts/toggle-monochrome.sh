@@ -1,23 +1,27 @@
 #!/bin/bash
-set -e  # exit if any command fails
+# Super+Shift+B: switch between the two looks.
+#   mono    = monochrome bar + spotlight rofi with coloured icons
+#   minimal = i3bar-style bar + dmenu-style rofi
+# waybar/config.jsonc, waybar/style.css and rofi/config.rasi are symlinks; this just re-points them.
+# Nothing runs in the background. Rofi reads its config fresh on next launch.
+set -e
 
-WAYBAR_DIR="$HOME/.config/waybar"
+W="$HOME/.config/waybar"
+R="$HOME/.config/rofi"
 
-# Swap configs
-mv "$WAYBAR_DIR/config.jsonc" "$WAYBAR_DIR/temp_config.jsonc"
-mv "$WAYBAR_DIR/og_config.jsonc" "$WAYBAR_DIR/config.jsonc"
-mv "$WAYBAR_DIR/temp_config.jsonc" "$WAYBAR_DIR/og_config.jsonc"
+if [ "$(readlink "$W/config.jsonc")" = "mono.jsonc" ]; then next=minimal; else next=mono; fi
 
-# Swap styles
-mv "$WAYBAR_DIR/style.css" "$WAYBAR_DIR/temp_style.css"
-mv "$WAYBAR_DIR/og_style.css" "$WAYBAR_DIR/style.css"
-mv "$WAYBAR_DIR/temp_style.css" "$WAYBAR_DIR/og_style.css"
+ln -sfn "$next.jsonc" "$W/config.jsonc"
+ln -sfn "$next.css"   "$W/style.css"
+ln -sfn "$next.rasi"  "$R/config.rasi"
 
-# Swap rofi theme (colour <-> monochrome); rofi reads it fresh on next launch
-ROFI_DIR="$HOME/.config/rofi"
-mv "$ROFI_DIR/rose-pine-black.rasi" "$ROFI_DIR/temp_rose-pine-black.rasi"
-mv "$ROFI_DIR/og_rose-pine-black.rasi" "$ROFI_DIR/rose-pine-black.rasi"
-mv "$ROFI_DIR/temp_rose-pine-black.rasi" "$ROFI_DIR/og_rose-pine-black.rasi"
+# Rofi slide direction: from the top for mono (dropdown), from the bottom for minimal (dmenu strip).
+# SetRofiSlide is defined in ~/.config/hypr/hyprland.lua.
+if [ "$next" = minimal ]; then on=true; else on=false; fi
+hyprctl eval "SetRofiSlide($on)" >/dev/null
 
-# Reload waybar
-"$HOME/scripts/toggle-waybar.sh"
+# Restart waybar so it loads the new look, but only if it was showing (Super+B hides it).
+if pkill -x waybar; then
+    while pgrep -x waybar >/dev/null; do sleep 0.05; done
+    setsid waybar >"$HOME/.cache/waybar-launch.log" 2>&1 </dev/null &
+fi

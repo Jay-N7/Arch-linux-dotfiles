@@ -1,4 +1,4 @@
-// ~/.config/waybar/config.jsonc — clean layout, no tray (looks come later)
+// ~/.config/waybar/mono.jsonc — monochrome look. Active when config.jsonc -> mono.jsonc (Super+Shift+B)
 {
   "layer": "top",
   "position": "top",

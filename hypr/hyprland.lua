@@ -9,9 +9,9 @@
 ------------------
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 -- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "2.2", })
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1.2, })
-hl.monitor({ output = "DP-2", mode = "preferred", position = "1366x0", scale = 2.4, })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "1366x0", scale = 2.4, })
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "1700x0", scale = 1.2, })
+hl.monitor({ output = "DP-2", mode = "preferred", position = "0x0", scale = 0.8, })
+-- hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "1366x0", scale = 2.4, })
 
 -- XWayland apps (e.g. OnlyOffice, which only has an X11 backend) can't do fractional scaling:
 -- at scale 1.2 Hyprland would stretch their 1x image and blur it. Show them at native pixels
@@ -112,8 +112,8 @@ hl.env("VISUAL", "nvim")
 hl.config({
     general = {
         gaps_in  = 6,
-        gaps_out = 18,
-        border_size = 2, -- [theme]
+        gaps_out = 12,
+        border_size = 1, -- [theme]
         col = {
             -- [theme] Rosé Pine: iris -> rose gradient on the focused window
             -- active_border   = { colors = {"rgba(c4a7e7ff)", "rgba(ebbcbaff)"}, angle = 45 },
@@ -147,7 +147,7 @@ hl.config({
         },
 
         blur = {
-            enabled   = false, -- [theme] frosted look behind your 0.9-opacity windows
+            enabled   = false, 
             size      = 4,
             passes    = 2,
             vibrancy  = 0.1696,
@@ -207,18 +207,30 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 --     rounding    = 0,
 -- })
 
-hl.layer_rule({
-    match = { namespace = "rofi" },
-    blur = true,
-    ignore_alpha = 0.2,
+-- rofi slide direction follows the look (Super+Shift+B, ~/scripts/toggle-monochrome.sh):
+--   mono    = dropdown under the bar  -> slides from the top
+--   minimal = dmenu strip at bottom   -> slides from the bottom
+-- Globals so the toggle can flip them with `hyprctl eval` (no reload, nothing running).
+RofiSlideTop = hl.layer_rule({
+    name      = "rofi-slide-top",
+    match     = { namespace = "rofi" },
+    animation = "slide top",
 })
-
-hl.layer_rule({
-    name    = "rofi-no-anim",
-    match   = { namespace = "rofi" },
-    -- no_anim = true,
-    animation = "slide top", -- [theme] drop down from the top
+RofiSlideBottom = hl.layer_rule({
+    name      = "rofi-slide-bottom",
+    match     = { namespace = "rofi" },
+    animation = "slide bottom",
 })
+function SetRofiSlide(minimal)
+    RofiSlideTop:set_enabled(not minimal)
+    RofiSlideBottom:set_enabled(minimal)
+end
+do -- pick the right one at startup/reload from the active waybar look
+    local f = io.open(os.getenv("HOME") .. "/.config/waybar/style.css")
+    local first = f and f:read("l") or ""
+    if f then f:close() end
+    SetRofiSlide(first:find("minimal", 1, true) ~= nil)
+end
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
     dwindle = {

@@ -1,0 +1,59 @@
+/* ~/.config/waybar/minimal.css — minimal i3bar-style look (stock i3 colours, system purple for the active workspace).
+ * Active when style.css -> minimal.css (Super+Shift+B).
+ * Flat on purpose: no rounding, hover effects, transitions, shadows or transparency. */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 11px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: #000000;
+    color: #ffffff;
+}
+
+/* ---- workspaces: i3bar buttons ---- */
+#workspaces button {
+    padding: 0 5px;
+    margin: 0 1px 0 0;
+    background: #000000;
+    color: #888888;
+    border: 1px solid #000000;
+    transition: none;
+}
+/* cancel the GTK theme's hover look so nothing changes on mouse-over */
+#workspaces button:hover {
+    background: #000000;
+    color: #888888;
+    border: 1px solid #000000;
+}
+#workspaces button.active,
+#workspaces button.active:hover {
+    background: #c9b0f0;   /* system purple (hyprland border, kitty, nvim) */
+    color: #000000;
+    border: 1px solid #c9b0f0;
+}
+#workspaces button.urgent {
+    background: #900000;
+    color: #ffffff;
+    border: 1px solid #2f343a;
+}
+
+/* ---- status blocks: plain text, i3bar-style grey separators ---- */
+#wireplumber, #network, #battery, #clock {
+    padding: 0 8px;
+    margin: 2px 0;
+}
+#wireplumber, #network, #battery {
+    border-right: 1px solid #666666;
+}
+
+/* the only state colours, same as i3status */
+#network.disconnected, #network.disabled  { color: #ff0000; }
+#battery.warning:not(.charging)           { color: #ffff00; }
+#battery.critical:not(.charging)          { color: #ff0000; }

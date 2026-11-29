@@ -1,0 +1,70 @@
+/* ~/.config/rofi/minimal-theme.rasi — dmenu look (i3's default launcher).
+ * One thin line across the bottom of the screen (bar stays on top): [ prompt ][ query ][ match  match  match ... ]
+ * Stock dmenu colours, system purple (#c9b0f0) for prompt and selection. No icons, rounding, borders, mode-switcher row or transparency.
+ * Alt+1..7 still switches modes; the prompt shows which one you are in. */
+
+* {
+    font:             "JetBrainsMono Nerd Font 8";
+    background-color: #000000;
+    text-color:       #bbbbbb;
+    margin:  0;
+    padding: 0;
+    spacing: 0;
+    border:  0;
+}
+
+window {
+    location: south;
+    anchor:   south;
+    width:    100%;
+    children: [ line ];
+}
+
+line {
+    orientation: horizontal;
+    children:    [ prompt, entry, listview, message ];
+}
+
+prompt {
+    background-color: #c9b0f0;   /* system purple */
+    text-color:       #000000;
+    padding:          3px 6px;
+}
+
+entry {
+    expand:            false;
+    width:             14em;
+    padding:           3px 6px;
+    placeholder:       "";
+    cursor-color:      #eeeeee;
+}
+
+listview {
+    layout:    horizontal;
+    lines:     100;
+    spacing:   0;
+    scrollbar: false;
+    dynamic:   true;
+    fixed-height: false;
+}
+
+element {
+    padding:  3px 6px;
+    children: [ element-text ];
+}
+element normal.normal,  element alternate.normal  { background-color: #000000; text-color: #bbbbbb; }
+element normal.active,  element alternate.active  { background-color: #000000; text-color: #eeeeee; }
+element normal.urgent,  element alternate.urgent  { background-color: #000000; text-color: #ff0000; }
+element selected.normal,
+element selected.active,
+element selected.urgent { background-color: #c9b0f0; text-color: #000000; }
+
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+    highlight:        none;
+}
+
+/* calc result / script messages, shown at the end of the line */
+message { padding: 3px 6px; }
+textbox { text-color: #eeeeee; }

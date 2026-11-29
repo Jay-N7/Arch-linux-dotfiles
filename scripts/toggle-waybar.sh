@@ -30,7 +30,7 @@ fi
 # ── NEW LAUNCH METHOD ──
 # Use setsid to detach and redirect stdout/stderr to a logfile so we can debug
 LOG="$HOME/.cache/waybar-launch.log"
-setsid "$WAYBAR_BIN" >>"$LOG" 2>&1 &
+setsid "$WAYBAR_BIN" >"$LOG" 2>&1 &
 disown
 
 # (Optional) print for your terminal so you know it ran

@@ -1,0 +1,50 @@
+// ~/.config/waybar/minimal.jsonc — minimal i3bar-style look. Active when config.jsonc -> minimal.jsonc (Super+Shift+B)
+// Kept light on purpose: 5 modules, plain text (no icons that redraw on every Wi-Fi signal change), no tooltips.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 20,
+  "spacing": 0,
+  "modules-left": ["hyprland/workspaces"],
+  "modules-right": ["wireplumber", "network", "battery", "clock"],
+
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "sort-by": "number"
+  },
+
+  "wireplumber": {
+    "format": "V: {volume}%",
+    "format-muted": "V: muted",
+    "tooltip": false,
+    "scroll-step": 5,
+    "max-volume": 100,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+
+  "network": {
+    "format-wifi": "W: {essid}",
+    "format-ethernet": "E: up",
+    "format-disconnected": "W: down",
+    "format-disabled": "W: off",
+    "tooltip": false,
+    "on-click": "${TERMINAL:-kitty} -e nmtui"
+  },
+
+  "battery": {
+    "states": { "warning": 25, "critical": 12 },
+    "format": "BAT {capacity}%",
+    "format-charging": "CHR {capacity}%",
+    "format-plugged": "FULL {capacity}%",
+    "tooltip": false
+  },
+
+  "clock": {
+    "format": "{:%d-%m-%Y <span color='#666666'>│</span> %H:%M}",
+    "tooltip": false,
+    "on-click": "~/.config/rofi/spotlight"
+  }
+}
