@@ -44,16 +44,13 @@ window#waybar {
     border: 1px solid #2f343a;
 }
 
-/* ---- status blocks: plain text, i3bar-style grey separators ---- */
+/* ---- status blocks: plain text, each wrapped in [ ] via the format strings in minimal.jsonc ---- */
 #wireplumber, #network, #battery, #clock {
-    padding: 0 8px;
+    padding: 0 6px;
     margin: 2px 0;
-}
-#wireplumber, #network, #battery {
-    border-right: 1px solid #666666;
 }
 
 /* the only state colours, same as i3status */
 #network.disconnected, #network.disabled  { color: #ff0000; }
-#battery.warning:not(.charging)           { color: #ffff00; }
-#battery.critical:not(.charging)          { color: #ff0000; }
+#battery.warning:not(.charging)           { color: #ff0000; }
+#battery.critical:not(.charging)          { color: #ffffff; background: #ff0000; font-weight: bold; }

@@ -6,7 +6,8 @@
   "height": 20,
   "spacing": 0,
   "modules-left": ["hyprland/workspaces"],
-  "modules-right": ["wireplumber", "network", "battery", "clock"],
+  "modules-center": ["clock"],
+  "modules-right": ["clock#date", "wireplumber", "network", "battery"],
 
   "hyprland/workspaces": {
     "format": "{id}",
@@ -16,8 +17,8 @@
   },
 
   "wireplumber": {
-    "format": "V: {volume}%",
-    "format-muted": "V: muted",
+    "format": "<span color='#c9b0f0'>[</span>V: {volume}%<span color='#c9b0f0'>]</span>",
+    "format-muted": "<span color='#c9b0f0'>[</span>V: muted<span color='#c9b0f0'>]</span>",
     "tooltip": false,
     "scroll-step": 5,
     "max-volume": 100,
@@ -26,25 +27,31 @@
   },
 
   "network": {
-    "format-wifi": "W: {essid}",
-    "format-ethernet": "E: up",
-    "format-disconnected": "W: down",
-    "format-disabled": "W: off",
+    "format-wifi": "<span color='#c9b0f0'>[</span>W: {essid}<span color='#c9b0f0'>]</span>",
+    "format-ethernet": "<span color='#c9b0f0'>[</span>E: up<span color='#c9b0f0'>]</span>",
+    "format-disconnected": "<span color='#c9b0f0'>[</span>W: down<span color='#c9b0f0'>]</span>",
+    "format-disabled": "<span color='#c9b0f0'>[</span>W: off<span color='#c9b0f0'>]</span>",
     "tooltip": false,
     "on-click": "${TERMINAL:-kitty} -e nmtui"
   },
 
   "battery": {
     "states": { "warning": 25, "critical": 12 },
-    "format": "BAT {capacity}%",
-    "format-charging": "CHR {capacity}%",
-    "format-plugged": "FULL {capacity}%",
-    "tooltip": false
+    "format": "<span color='#c9b0f0'>[</span>BAT {capacity}%<span color='#c9b0f0'>]</span>",
+    "format-charging": "<span color='#c9b0f0'>[</span>CHR {capacity}%<span color='#c9b0f0'>]</span>",
+    "format-plugged": "<span color='#c9b0f0'>[</span>FULL {capacity}%<span color='#c9b0f0'>]</span>",
+    "tooltip": false,
+    "on-click": "~/.config/rofi/spotlight power"
   },
 
   "clock": {
-    "format": "{:%d-%m-%Y <span color='#666666'>│</span> %H:%M}",
+    "format": "<span color='#c9b0f0'>{:%H:%M}</span>",
     "tooltip": false,
     "on-click": "~/.config/rofi/spotlight"
+  },
+
+  "clock#date": {
+    "format": "<span color='#c9b0f0'>[</span>{:%d-%m-%Y}<span color='#c9b0f0'>]</span>",
+    "tooltip": false
   }
 }

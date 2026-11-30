@@ -110,6 +110,7 @@ vim
 vpl-gpu-rt
 vulkan-intel
 waybar
+wf-recorder
 wget
 wireplumber
 wl-clipboard
