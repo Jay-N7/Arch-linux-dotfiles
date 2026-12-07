@@ -57,6 +57,7 @@ linux-firmware-mellanox
 linux-firmware-nfp
 linux-firmware-qcom
 linux-firmware-qlogic
+linux-lts
 ly
 man-db
 man-pages

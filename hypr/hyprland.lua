@@ -111,8 +111,8 @@ hl.env("VISUAL", "nvim")
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
-        gaps_in  = 6,
-        gaps_out = 12,
+        gaps_in  = 0,
+        gaps_out = 0,
         border_size = 1, -- [theme]
         col = {
             -- [theme] Rosé Pine: iris -> rose gradient on the focused window
