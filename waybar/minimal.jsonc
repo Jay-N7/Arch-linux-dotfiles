@@ -1,5 +1,5 @@
 // ~/.config/waybar/minimal.jsonc — minimal i3bar-style look. Active when config.jsonc -> minimal.jsonc (Super+Shift+B)
-// Kept light on purpose: 5 modules, plain text (no icons that redraw on every Wi-Fi signal change), no tooltips.
+// Kept light on purpose: 5 modules, Nerd Font icons (static Wi-Fi icon, so signal changes don't redraw), no tooltips.
 {
   "layer": "top",
   "position": "top",
@@ -7,7 +7,7 @@
   "spacing": 0,
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["clock#date", "wireplumber", "network", "battery"],
+  "modules-right": ["power-profiles-daemon", "backlight", "wireplumber", "network", "battery"],
 
   "hyprland/workspaces": {
     "format": "{id}",
@@ -16,9 +16,26 @@
     "sort-by": "number"
   },
 
+  // event-driven (D-Bus signals from tlp-pd), no polling. Click cycles power-saver / balanced / performance.
+  "power-profiles-daemon": {
+    "format": "<span color='#87afaf'>{icon}</span>",
+    "format-icons": { "default": "", "performance": "", "balanced": "", "power-saver": "" },
+    "tooltip": false
+  },
+
+  // udev-event driven, no polling. Scroll to change brightness.
+  "backlight": {
+    "format": "<span color='#87afaf'>{icon}</span> {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "tooltip": false,
+    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-"
+  },
+
   "wireplumber": {
-    "format": "<span color='#c9b0f0'>[</span>V: {volume}%<span color='#c9b0f0'>]</span>",
-    "format-muted": "<span color='#c9b0f0'>[</span>V: muted<span color='#c9b0f0'>]</span>",
+    "format": "<span color='#87afaf'>{icon}</span> {volume}%",
+    "format-muted": "<span color='#87afaf'>󰝟</span> muted",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
     "tooltip": false,
     "scroll-step": 5,
     "max-volume": 100,
@@ -26,32 +43,31 @@
     "on-click-right": "pavucontrol"
   },
 
+  // fixed Wi-Fi icon on purpose: a signal-strength icon would redraw the bar on every signal change
   "network": {
-    "format-wifi": "<span color='#c9b0f0'>[</span>W: {essid}<span color='#c9b0f0'>]</span>",
-    "format-ethernet": "<span color='#c9b0f0'>[</span>E: up<span color='#c9b0f0'>]</span>",
-    "format-disconnected": "<span color='#c9b0f0'>[</span>W: down<span color='#c9b0f0'>]</span>",
-    "format-disabled": "<span color='#c9b0f0'>[</span>W: off<span color='#c9b0f0'>]</span>",
+    "format-wifi": "<span color='#87afaf'>󰤨</span> {essid}",
+    "format-ethernet": "<span color='#87afaf'>󰈀</span> wired",
+    "format-disconnected": "<span color='#87afaf'>󰤮</span> offline",
+    "format-disabled": "<span color='#87afaf'>󰤭</span> off",
     "tooltip": false,
     "on-click": "${TERMINAL:-kitty} -e nmtui"
   },
 
   "battery": {
     "states": { "warning": 25, "critical": 12 },
-    "format": "<span color='#c9b0f0'>[</span>BAT {capacity}%<span color='#c9b0f0'>]</span>",
-    "format-charging": "<span color='#c9b0f0'>[</span>CHR {capacity}%<span color='#c9b0f0'>]</span>",
-    "format-plugged": "<span color='#c9b0f0'>[</span>FULL {capacity}%<span color='#c9b0f0'>]</span>",
+    "format": "<span color='#87afaf'>{icon}</span> {capacity}%",
+    "format-charging": "<span color='#87afaf'>󰂄</span> {capacity}%",
+    "format-plugged": "<span color='#87afaf'>󰚥</span> {capacity}%",
+    "format-icons": ["󰂎", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹"],
     "tooltip": false,
     "on-click": "~/.config/rofi/spotlight power"
   },
 
+  // mono-style centre (day · time · date) in ONE clock module = one timer per minute.
+  // %a is always 3 chars and "%d %b" 6, so 3 leading spaces keep the time exactly centred (monospace font).
   "clock": {
-    "format": "<span color='#c9b0f0'>{:%H:%M}</span>",
+    "format": "   {:%a  <span color='#87afaf' weight='bold'>%H:%M</span>  %d %b}",
     "tooltip": false,
     "on-click": "~/.config/rofi/spotlight"
-  },
-
-  "clock#date": {
-    "format": "<span color='#c9b0f0'>[</span>{:%d-%m-%Y}<span color='#c9b0f0'>]</span>",
-    "tooltip": false
   }
 }

@@ -1,0 +1,12 @@
+[Icon Theme]
+Name=Adwaita-habamax
+Comment=Adwaita with habamax teal folders (matches kitty/habamax.conf)
+Inherits=Adwaita,AdwaitaLegacy,hicolor
+Directories=scalable/places
+
+[scalable/places]
+Size=128
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places

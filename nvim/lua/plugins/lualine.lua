@@ -1,29 +1,29 @@
 return {
     'nvim-lualine/lualine.nvim',
     config = function()
-        -- matches colors/monochrome.lua + kitty/monochrome-theme.conf
+        -- matches colors/habamax-plus.lua + kitty/habamax.conf
         local my_theme = {
             normal = {
-                a = { bg = '#c9b0f0', fg = '#000000', gui = 'bold' }, -- purple
-                b = { bg = '#262626', fg = '#ffffff' },
-                c = { bg = '#111111', fg = '#cccccc' },
+                a = { bg = '#87afaf', fg = '#1c1c1c', gui = 'bold' }, -- teal
+                b = { bg = '#3a3a3a', fg = '#dadada' },
+                c = { bg = '#262626', fg = '#9e9e9e' },
             },
             insert = {
-                a = { bg = '#ffffff', fg = '#000000', gui = 'bold' }, -- white
+                a = { bg = '#5faf5f', fg = '#1c1c1c', gui = 'bold' }, -- green
             },
             command = {
-                a = { bg = '#ff5f5f', fg = '#000000', gui = 'bold' }, -- red
+                a = { bg = '#d7af87', fg = '#1c1c1c', gui = 'bold' }, -- sand
             },
             visual = {
-                a = { bg = '#000000', fg = '#ffffff', gui = 'bold' }, -- black
+                a = { bg = '#af87af', fg = '#1c1c1c', gui = 'bold' }, -- mauve
             },
             replace = {
-                a = { bg = '#ff5f5f', fg = '#000000', gui = 'bold' }, -- red
+                a = { bg = '#d75f87', fg = '#1c1c1c', gui = 'bold' }, -- rose
             },
             inactive = {
-                a = { bg = '#000000', fg = '#5a5a5a' },
-                b = { bg = '#000000', fg = '#5a5a5a' },
-                c = { bg = '#000000', fg = '#5a5a5a' },
+                a = { bg = '#1c1c1c', fg = '#585858' },
+                b = { bg = '#1c1c1c', fg = '#585858' },
+                c = { bg = '#1c1c1c', fg = '#585858' },
             },
         }
         require('lualine').setup({

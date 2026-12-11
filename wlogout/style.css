@@ -1,13 +1,13 @@
-/* ~/.config/wlogout/style.css — Monochrome + light purple accent
- * (same palette as kitty/monochrome-theme.conf). Rosé Pine original: style.css.rosepine.bak */
+/* ~/.config/wlogout/style.css — Vim's habamax colours
+ * (same palette as kitty/habamax.conf). Rosé Pine original: style.css.rosepine.bak */
 window {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(28, 28, 28, 0.6);
 }
 button {
-    background-color: #111111;
-    color: #dcdcdc;
-    border: 2px solid #333333;
-    border-radius: 12px;
+    background-color: #262626;
+    color: #c7c7c7;
+    border: 2px solid #3a3a3a;
+    border-radius: 10px;
     margin: 10px;
     padding: 20px;
 
@@ -17,9 +17,9 @@ button {
 }
 button:hover,
 button:focus {
-    background-color: #1a1a1a;
-    color: #c9b0f0;
-    border: 2px solid #c9b0f0;
+    background-color: #303030;
+    color: #87afaf;
+    border: 2px solid #87afaf;
 }
 /* ICONS */
 #lock {

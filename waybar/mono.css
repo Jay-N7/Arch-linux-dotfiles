@@ -1,22 +1,23 @@
-/* ~/.config/waybar/mono.css — monochrome (B&W) look. Active when style.css -> mono.css (Super+Shift+B) */
-@define-color base     #000000;
-@define-color surface  #141414;
-@define-color overlay  #1f1f1f;
-@define-color muted    #5c5c5c;
-@define-color subtle   #8f8f8f;
-@define-color text     #e6e6e6;
-@define-color love     #ffffff;
-@define-color gold     #d9d9d9;
-@define-color rose     #ffffff;
-@define-color pine     #7a7a7a;
-@define-color foam     #bfbfbf;
-@define-color iris     #cccccc;
-@define-color hl_low   #1a1a1a;
-@define-color hl_med   #333333;
+/* ~/.config/waybar/mono.css — habamax bar. Active when style.css -> mono.css (Super+Shift+B)
+ * Vim's habamax palette, same as kitty/habamax.conf, rofi/mono-theme.rasi and nvim/colors/habamax-plus.lua.
+ * Greys by default; habamax's muted colours only where they mean something.
+ */
+@define-color base    #1c1c1c;
+@define-color raised  #3a3a3a;
+@define-color hover   #262626;
+@define-color line    #3a3a3a;
+@define-color muted   #585858;
+@define-color subtle  #767676;
+@define-color text    #c7c7c7;
+@define-color bright  #dadada;
+@define-color red     #d75f87;
+@define-color green   #5faf5f;
+@define-color amber   #d7af87;
+@define-color arch    #87afaf;
 
 * {
     font-family: "JetBrainsMono Nerd Font", monospace;
-    font-size: 12px;
+    font-size: 11px;
     min-height: 0;
     border: none;
     border-radius: 0;
@@ -29,72 +30,60 @@ window#waybar {
 
 tooltip {
     background: @base;
-    border: 1px solid @hl_med;
+    border: 1px solid @line;
     border-radius: 8px;
 }
 tooltip label { color: @text; }
 
-/* ---- left: workspaces ---- */
-#workspaces { margin-left: 6px; }
+/* ---- left: workspaces (active = grey pill) ---- */
+#workspaces { margin-left: 4px; }
 #workspaces button {
-    padding: 0 9px;
-    margin: 4px 1px;
+    padding: 0 8px;
+    margin: 3px 1px;
     color: @muted;
     background: transparent;
     border-radius: 6px;
     transition: none;
 }
-#workspaces button:hover  { background: @hl_low; color: @subtle; box-shadow: none; }
-#workspaces button.active { background: @hl_med; color: @rose; }
-#workspaces button.urgent { color: @love; }
+#workspaces button:hover  { background: @hover; color: @text; box-shadow: none; }
+#workspaces button.active { background: @raised; color: @bright; font-weight: bold; }
+#workspaces button.urgent { color: @red; font-weight: bold; }
 
-/* ---- center ---- */
-/* #clock { color: @text; padding: 0 10px; } */
-#clock { color: @text; font-weight: bold; padding: 0 14px; }
-#clock.day, #clock.date { color: @subtle; padding: 0; }
+/* ---- centre: Thu  16:31  10 Dec ---- */
+#clock { color: @bright; font-weight: bold; padding: 0 14px; }
+#clock.day, #clock.date { color: @subtle; font-weight: normal; padding: 0; }
 
 /* ---- right ---- */
 #mpris, #custom-updates, #power-profiles-daemon, #backlight,
 #wireplumber, #pulseaudio, #network, #battery, #custom-arch {
-    padding: 0 9px;
+    padding: 0 8px;
+    color: @text;
 }
 
-#mpris                  { color: @rose; }
+#mpris                  { color: @text; }
 #mpris.paused           { color: @muted; }
-#custom-updates         { color: @iris; }
+#custom-updates         { color: @amber; }
 
-#power-profiles-daemon             { color: @foam; }
-#power-profiles-daemon.performance { color: @love; }
-#power-profiles-daemon.balanced    { color: @foam; }
-#power-profiles-daemon.power-saver { color: @pine; }
+#power-profiles-daemon.performance { color: @red; }
+#power-profiles-daemon.balanced    { color: @text; }
+#power-profiles-daemon.power-saver { color: @green; }
 
-#backlight              { color: @gold; }
-#wireplumber,
-#pulseaudio             { color: @iris; }
 #wireplumber.muted,
-#pulseaudio.muted       { color: @muted; }
-#network                { color: @foam; }
+#pulseaudio.muted,
 #network.disconnected,
 #network.disabled       { color: @muted; }
 
 #battery                { color: @text; }
 #battery.charging,
-#battery.plugged        { color: @foam; }
-#battery.warning:not(.charging)  { color: @gold; }
-#battery.critical:not(.charging) { color: @love; }
+#battery.plugged        { color: @green; }
+#battery.warning:not(.charging)  { color: @amber; font-weight: bold; }
+#battery.critical:not(.charging) { background: @red; color: @base; font-weight: bold; border-radius: 6px; margin: 3px 0; }
 
 #custom-arch {
-    color: @iris;
+    color: @arch;
     font-size: 16px;
     padding: 0 12px 0 10px;
 }
-#custom-arch:hover { color: @rose; }
+#custom-arch:hover { color: @bright; }
 
 #tray { padding: 0; margin: 0; }
-
-/* no colour for alerts in monochrome, so make them bold instead */
-#workspaces button.urgent,
-#battery.warning:not(.charging),
-#battery.critical:not(.charging),
-#power-profiles-daemon.performance { font-weight: bold; }
-#battery.critical:not(.charging)   { background: @text; color: @base; }

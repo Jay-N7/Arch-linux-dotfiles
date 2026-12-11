@@ -1,0 +1,52 @@
+// ~/.config/fastfetch/config.jsonc — matches the rice: Vim's habamax colours, teal (#87afaf) accents.
+// Only runs when you type `fastfetch` (not on every shell start), so it costs nothing otherwise.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "source": "arch",
+    "color": { "1": "#87afaf", "2": "#87afaf" },
+    "padding": { "top": 1, "left": 3, "right": 6 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "#87afaf", "title": "#87afaf", "output": "white" },
+    "key": { "width": 12 },
+    "bar": { "char": { "elapsed": "■", "total": "■" }, "color": { "elapsed": "#87afaf", "total": "90" }, "border": null, "width": 10 },
+    "percent": { "type": ["num", "bar"], "color": { "green": "white", "yellow": "white", "red": "red" } },
+    "size": { "binaryPrefix": "iec", "ndigits": 1 }
+  },
+  "modules": [
+    "break",
+    { "type": "title", "format": "{user-name-colored}{at-symbol-colored}{host-name-colored}" },
+    { "type": "custom", "format": "\u001b[90m────────────────────────────" },
+
+    // ---- system ----
+    { "type": "os",       "key": "󰣇 os",     "format": "{name} {arch}" },
+    { "type": "kernel",   "key": " kernel" },
+    { "type": "uptime",   "key": "󰅐 uptime" },
+    { "type": "packages", "key": "󰏖 pkgs" },
+    { "type": "custom", "format": "" },
+
+    // ---- desktop ----
+    { "type": "wm",       "key": " wm",     "format": "{pretty-name}" },
+    { "type": "terminal", "key": " term",   "format": "{pretty-name}" },
+    { "type": "shell",    "key": "󰆍 shell",  "format": "{pretty-name}" },
+    { "type": "terminalfont", "key": " font", "format": "{combined}" },
+    { "type": "theme",    "key": "󰉼 theme" },
+    { "type": "icons",    "key": "󰀻 icons" },
+    { "type": "custom", "format": "" },
+
+    // ---- hardware ----
+    { "type": "host",     "key": "󰌢 host" },
+    { "type": "cpu",      "key": " cpu",    "format": "{name} ({cores-logical})", "temp": false },
+    { "type": "gpu",      "key": "󰢮 gpu",    "format": "{name}", "hideType": "none" },
+    { "type": "display",  "key": "󰍹 display", "format": "{width}x{height} @ {refresh-rate} Hz, scale {scale-factor}" },
+    { "type": "memory",   "key": "󰍛 memory",  "format": "{percentage-bar} {used} / {total}" },
+    { "type": "disk",     "key": "󰋊 disk",    "folders": "/", "format": "{size-percentage-bar} {size-used} / {size-total}" },
+    { "type": "battery",  "key": "󰁹 battery", "format": "{capacity-bar} {capacity}  {status}" },
+
+    "break",
+    { "type": "colors", "symbol": "block", "paddingLeft": 0 }
+  ]
+}

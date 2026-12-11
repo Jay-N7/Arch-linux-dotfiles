@@ -7,9 +7,10 @@
  -- end
  -- }
 
--- Active colour scheme: ~/.config/nvim/colors/monochrome.lua (plain file, no plugin).
--- To go back: change "monochrome" to "rose-pine" below, and in lualine.lua set theme = "rose-pine".
-vim.cmd("colorscheme monochrome")
+-- Active colour scheme: ~/.config/nvim/colors/habamax-plus.lua (plain file, no plugin):
+-- Vim's habamax plus treesitter/LSP/telescope/cmp groups. Same palette as kitty/habamax.conf.
+-- To switch: change "habamax-plus" below (e.g. "habamax" for the stock one, or "rose-pine").
+vim.cmd("colorscheme habamax-plus")
 
 -- rose-pine stays installed but only loads if you run `:colorscheme rose-pine`
 -- (lazy.nvim loads colorscheme plugins on demand), so it costs nothing at startup.

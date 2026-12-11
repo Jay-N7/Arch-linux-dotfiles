@@ -41,17 +41,38 @@ CONFIG_DIRS=(
     rofi        # replaces wofi: config, theme, spotlight launcher + mode scripts
     swaync
     fastfetch
+    gtk-3.0     # GTK theme (Adwaita-dark, Adwaita-purple icons)
+    gtk-4.0
+    nwg-look
+    btop
+    glow        # incl. ask-ai.json style
+    yazi
+    qutebrowser
+    autostart   # Nextcloud autostart
+    pacman      # makepkg.conf override (no debug packages)
 )
 
 # ---- single files (path relative to $HOME  ->  same name in $DOTFILES) ----
 FILES=(
     .config/starship.toml
+    .config/mimeapps.list
+    .config/pavucontrol.ini
     .bashrc
+    .bash_profile
 )
 
 # ---- other folders (path relative to $HOME  ->  $DOTFILES/<last part>) ----
 EXTRA_DIRS=(
     scripts     # ~/scripts: battery-watch, wallpaper, waybar toggles, this script
+    .local/share/applications   # webapp + nvim-kitty launchers
+    .local/share/icons          # webapp icons + Adwaita-purple
+)
+
+# ---- files that keep their path: "source|repo path" (install.sh puts them back) ----
+MAPPED=(
+    "$HOME/.codex/config.toml|codex/config.toml"
+    "/etc/tlp.d/01-battery-max.conf|system/etc/tlp.d/01-battery-max.conf"
+    "/etc/systemd/zram-generator.conf|system/etc/systemd/zram-generator.conf"
 )
 
 # never copy these into the repo
@@ -80,6 +101,16 @@ for f in "${FILES[@]}"; do
         cp "$HOME/$f" "$DOTFILES/"
     else
         echo "skip: ~/$f (not found)"
+    fi
+done
+
+for m in "${MAPPED[@]}"; do
+    src=${m%%|*}; dst="$DOTFILES/${m#*|}"
+    if [ -r "$src" ]; then
+        mkdir -p "$(dirname "$dst")"
+        cp "$src" "$dst"
+    else
+        echo "skip: $src (not found)"
     fi
 done
 

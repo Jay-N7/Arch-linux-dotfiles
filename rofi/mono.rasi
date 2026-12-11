@@ -46,7 +46,7 @@ configuration {
     clip             { display-name: "Clipboard"; }
     win              { display-name: "Windows";   }
     power            { display-name: "Power";     }
-    dict             { display-name: "Dictionary";}
+    dict             { display-name: "Dict";      }
     calc             { display-name: "Calc";      }
 }
 

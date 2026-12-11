@@ -15,7 +15,7 @@ ln -sfn "$next.jsonc" "$W/config.jsonc"
 ln -sfn "$next.css"   "$W/style.css"
 ln -sfn "$next.rasi"  "$R/config.rasi"
 
-# Rofi slide direction: from the top for mono (dropdown), from the bottom for minimal (dmenu strip).
+# Rofi animation: pops in for mono (centred box), from the bottom for minimal (dmenu strip).
 # SetRofiSlide is defined in ~/.config/hypr/hyprland.lua.
 if [ "$next" = minimal ]; then on=true; else on=false; fi
 hyprctl eval "SetRofiSlide($on)" >/dev/null

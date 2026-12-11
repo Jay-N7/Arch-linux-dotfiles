@@ -1,0 +1,73 @@
+/* ~/.config/gtk-4.0/gtk.css — Vim's habamax colours (GTK4 / libadwaita 1.6+).
+ * Same palette as kitty/habamax.conf. Read once when a GTK4 app starts (pavucontrol, etc.).
+ * Delete this file to get stock Adwaita dark back. */
+
+:root {
+    /* accent = habamax teal */
+    --accent-color:        #87afaf;
+    --accent-bg-color:     #87afaf;
+    --accent-fg-color:     #1c1c1c;
+
+    --destructive-color:    #d75f5f;
+    --destructive-bg-color: #d75f5f;
+    --destructive-fg-color: #1c1c1c;
+    --error-color:          #d75f5f;
+    --error-bg-color:       #d75f5f;
+    --error-fg-color:       #1c1c1c;
+
+    /* success / warning: habamax green / sand */
+    --success-color:        #5faf5f;
+    --success-bg-color:     #5faf5f;
+    --success-fg-color:     #1c1c1c;
+    --warning-color:        #d7af87;
+    --warning-bg-color:     #d7af87;
+    --warning-fg-color:     #1c1c1c;
+
+    /* surfaces: habamax bg, lighter greys for bars and popups */
+    --window-bg-color:      #1c1c1c;
+    --window-fg-color:      #c7c7c7;
+    --view-bg-color:        #1c1c1c;
+    --view-fg-color:        #c7c7c7;
+    --headerbar-bg-color:   #262626;
+    --headerbar-fg-color:   #c7c7c7;
+    --headerbar-border-color: #3a3a3a;
+    --headerbar-backdrop-color: #1c1c1c;
+    --sidebar-bg-color:     #202020;
+    --sidebar-fg-color:     #c7c7c7;
+    --sidebar-backdrop-color: #1c1c1c;
+    --sidebar-border-color: #3a3a3a;
+    --secondary-sidebar-bg-color: #202020;
+    --secondary-sidebar-fg-color: #c7c7c7;
+    --secondary-sidebar-backdrop-color: #1c1c1c;
+    --secondary-sidebar-border-color: #3a3a3a;
+    --card-bg-color:        #262626;
+    --card-fg-color:        #c7c7c7;
+    --dialog-bg-color:      #262626;
+    --dialog-fg-color:      #c7c7c7;
+    --popover-bg-color:     #262626;
+    --popover-fg-color:     #c7c7c7;
+    --thumbnail-bg-color:   #262626;
+    --thumbnail-fg-color:   #c7c7c7;
+}
+
+/* plain GTK4 apps (no libadwaita, e.g. pavucontrol) don't read the variables above,
+ * so the key bits are also set directly */
+window, .background, .view, textview text, list, listview, columnview {
+    background-color: #1c1c1c;
+    color: #c7c7c7;
+}
+headerbar { background-color: #262626; color: #c7c7c7; box-shadow: none; }
+popover > contents, popover > arrow, tooltip { background-color: #262626; color: #c7c7c7; }
+
+selection, *:selected, row:selected, entry selection, textview text selection {
+    background-color: #87afaf;
+    color: #1c1c1c;
+}
+button.suggested-action { background-color: #87afaf; color: #1c1c1c; }
+button.destructive-action { background-color: #d75f5f; color: #1c1c1c; }
+check:checked, radio:checked, switch:checked {
+    background-color: #87afaf;
+    color: #1c1c1c;
+}
+scale highlight, progressbar progress, levelbar block.filled { background-color: #87afaf; }
+*:link, button.link, link { color: #87afaf; }

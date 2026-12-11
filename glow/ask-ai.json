@@ -1,0 +1,211 @@
+{
+  "document": {
+    "color": "#c7c7c7",
+    "margin": 0,
+    "block_prefix": "",
+    "block_suffix": ""
+  },
+  "paragraph": {},
+  "text": {},
+  "heading": {
+    "bold": true,
+    "color": "#dadada",
+    "block_suffix": "\n"
+  },
+  "h1": {
+    "color": "#1c1c1c",
+    "background_color": "#87afaf",
+    "bold": true,
+    "prefix": " ",
+    "suffix": " "
+  },
+  "h2": {
+    "color": "#87afaf",
+    "bold": true
+  },
+  "h3": {
+    "color": "#87afaf"
+  },
+  "h4": {
+    "color": "#9e9e9e",
+    "bold": true
+  },
+  "h5": {
+    "color": "#5faf5f",
+    "bold": true
+  },
+  "h6": {
+    "color": "#5faf5f",
+    "bold": true
+  },
+  "strong": {
+    "bold": true,
+    "color": "#dadada"
+  },
+  "emph": {
+    "italic": true
+  },
+  "strikethrough": {
+    "crossed_out": true
+  },
+  "hr": {
+    "color": "#87afaf",
+    "format": "\n────────────────\n"
+  },
+  "block_quote": {
+    "indent": 1,
+    "indent_token": "\u001b[38;2;201;176;240m│ \u001b[39m",
+    "color": "#767676"
+  },
+  "list": {
+    "level_indent": 2
+  },
+  "item": {
+    "block_prefix": "\u001b[38;2;201;176;240m• \u001b[39m"
+  },
+  "enumeration": {
+    "block_prefix": "\u001b[38;2;201;176;240m. \u001b[39m"
+  },
+  "task": {
+    "ticked": "\u001b[38;2;201;176;240m[✓] \u001b[39m",
+    "unticked": "[ ] "
+  },
+  "link": {
+    "color": "#87afaf",
+    "underline": true
+  },
+  "link_text": {
+    "color": "#87afaf",
+    "bold": true
+  },
+  "image": {
+    "color": "#87afaf",
+    "underline": true
+  },
+  "image_text": {
+    "color": "#767676",
+    "format": "Image: {{.text}} →"
+  },
+  "code": {
+    "color": "#87afaf",
+    "background_color": "#262626",
+    "prefix": " ",
+    "suffix": " "
+  },
+  "code_block": {
+    "color": "#9e9e9e",
+    "margin": 2,
+    "chroma": {
+      "text": {
+        "color": "#c7c7c7"
+      },
+      "error": {
+        "color": "#d75f5f"
+      },
+      "comment": {
+        "color": "#767676",
+        "italic": true
+      },
+      "comment_preproc": {
+        "color": "#9e9e9e",
+        "bold": true
+      },
+      "keyword": {
+        "color": "#dadada",
+        "bold": true
+      },
+      "keyword_reserved": {
+        "color": "#dadada",
+        "bold": true
+      },
+      "keyword_namespace": {
+        "color": "#dadada",
+        "bold": true
+      },
+      "keyword_type": {
+        "color": "#87afaf",
+        "italic": true
+      },
+      "operator": {
+        "color": "#9e9e9e"
+      },
+      "punctuation": {
+        "color": "#767676"
+      },
+      "name": {
+        "color": "#c7c7c7"
+      },
+      "name_builtin": {
+        "color": "#87afaf",
+        "italic": true
+      },
+      "name_tag": {
+        "color": "#87afaf"
+      },
+      "name_attribute": {
+        "color": "#5faf5f"
+      },
+      "name_class": {
+        "color": "#87afaf",
+        "bold": true
+      },
+      "name_constant": {
+        "color": "#dadada"
+      },
+      "name_decorator": {
+        "color": "#9e9e9e"
+      },
+      "name_function": {
+        "color": "#87afaf"
+      },
+      "name_other": {
+        "color": "#c7c7c7"
+      },
+      "literal": {
+        "color": "#dadada"
+      },
+      "literal_number": {
+        "color": "#dadada"
+      },
+      "literal_date": {
+        "color": "#dadada"
+      },
+      "literal_string": {
+        "color": "#5faf5f"
+      },
+      "literal_string_escape": {
+        "color": "#dadada"
+      },
+      "generic_deleted": {
+        "color": "#d75f5f"
+      },
+      "generic_emph": {
+        "italic": true
+      },
+      "generic_inserted": {
+        "color": "#9e9e9e"
+      },
+      "generic_strong": {
+        "bold": true
+      },
+      "generic_subheading": {
+        "color": "#767676"
+      },
+      "background": {
+        "background_color": "#1c1c1c"
+      }
+    }
+  },
+  "table": {
+    "center_separator": "┼",
+    "column_separator": "│",
+    "row_separator": "─"
+  },
+  "definition_list": {},
+  "definition_term": {},
+  "definition_description": {
+    "block_prefix": "\n  "
+  },
+  "html_block": {},
+  "html_span": {}
+}

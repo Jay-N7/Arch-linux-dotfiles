@@ -107,7 +107,6 @@ ttf-jetbrains-mono-nerd
 ufw
 unzip
 uwsm
-vim
 vpl-gpu-rt
 vulkan-intel
 waybar

@@ -42,7 +42,7 @@ local menu        = "rofi"
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function()
     -- Authentication / keyring
-    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
     hl.exec_cmd("/usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh,gpg")
     -- Background daemons
     hl.exec_cmd("awww-daemon")
@@ -111,17 +111,17 @@ hl.env("VISUAL", "nvim")
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
-        gaps_in  = 0,
-        gaps_out = 0,
-        border_size = 1, -- [theme]
+        gaps_in  = 5,
+        gaps_out = 10,
+        border_size = 2, -- [theme] crisp white frame on the focused window
         col = {
             -- [theme] Rosé Pine: iris -> rose gradient on the focused window
             -- active_border   = { colors = {"rgba(c4a7e7ff)", "rgba(ebbcbaff)"}, angle = 45 },
-            -- [theme] solid light purple, same as kitty / nvim / rofi / glow (#c9b0f0)
-            active_border   = { colors = {"rgba(c9b0f0ff)"} },
+            -- [theme] habamax bright fg (#dadada): same frame as the rofi box and kitty splits
+            active_border   = { colors = {"rgba(dadadaff)"} },
             -- inactive_border = "rgba(000000ff)",
             -- inactive_border = "rgba(403d52aa)", -- [theme] Rosé Pine highlight-med, faint
-            inactive_border = "rgba(333333ff)", -- [theme] neutral grey, same as kitty/nvim inactive borders
+            inactive_border = "rgba(3a3a3aff)", -- [theme] habamax grey, just enough to see window edges
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -132,8 +132,8 @@ hl.config({
     },
 
     decoration = {
-        -- rounding       = 12, -- [theme] same radius as the rofi theme
-        -- rounding_power = 2,  -- [theme] 2 = normal round corners (valid range is 1-10)
+        rounding       = 10, -- [theme] same radius as the rofi box
+        rounding_power = 2,  -- [theme] 2 = normal round corners (valid range is 1-10)
 
         -- Change transparency of focused and unfocused windows
         -- active_opacity   = 0.8,
@@ -172,21 +172,21 @@ hl.curve("easy",           { type = "spring", mass = 1, stiffness = 71.2633, dam
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
+hl.animation({ leaf = "windows",       enabled = true,  speed = 3.5, spring = "easy" })
+hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 3,    spring = "easy",         style = "popin 90%" })
+hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.2,  bezier = "linear",       style = "popin 90%" })
+hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.5, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.2, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
 hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
 -- hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 2.5,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
+hl.animation({ leaf = "layersIn",      enabled = true,  speed = 2,    bezier = "easeOutQuint", style = "fade" })
+hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.2,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 2.5,  bezier = "easeOutQuint", style = "slidefade 15%" })
+hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 2.5,  bezier = "easeOutQuint", style = "slidefade 15%" })
+hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 2.5,  bezier = "easeOutQuint", style = "slidefade 15%" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
@@ -208,13 +208,13 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 -- })
 
 -- rofi slide direction follows the look (Super+Shift+B, ~/scripts/toggle-monochrome.sh):
---   mono    = dropdown under the bar  -> slides from the top
+--   mono    = centred box             -> pops in
 --   minimal = dmenu strip at bottom   -> slides from the bottom
 -- Globals so the toggle can flip them with `hyprctl eval` (no reload, nothing running).
-RofiSlideTop = hl.layer_rule({
-    name      = "rofi-slide-top",
+RofiPopin = hl.layer_rule({
+    name      = "rofi-popin",
     match     = { namespace = "rofi" },
-    animation = "slide top",
+    animation = "popin 90%",
 })
 RofiSlideBottom = hl.layer_rule({
     name      = "rofi-slide-bottom",
@@ -222,7 +222,7 @@ RofiSlideBottom = hl.layer_rule({
     animation = "slide bottom",
 })
 function SetRofiSlide(minimal)
-    RofiSlideTop:set_enabled(not minimal)
+    RofiPopin:set_enabled(not minimal)
     RofiSlideBottom:set_enabled(minimal)
 end
 do -- pick the right one at startup/reload from the active waybar look
@@ -317,6 +317,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 -- hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("thunar"))  -- graphical file manager (opens floating, see window rule)
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("wlogout"))
 -- hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi --show drun --style ~/.config/rofi/style.css"))

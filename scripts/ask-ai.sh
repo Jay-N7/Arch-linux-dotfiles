@@ -47,7 +47,7 @@ Use markdown (headings, lists, short code blocks with a language tag; avoid wide
 Don't hard-wrap prose: write each paragraph or list item as one line; the terminal wraps it.
 Use web search for anything recent or time-sensitive. Don't read files or run commands; just answer."
 
-GLOW_STYLE="$HOME/.config/glow/ask-ai.json"   # monochrome + purple, matches the kitty theme
+GLOW_STYLE="$HOME/.config/glow/ask-ai.json"   # habamax colours, matches the kitty theme
 # markdown → terminal: glow if installed (runs only while printing an answer), else a tiny sed fallback
 render() {
     if command -v glow >/dev/null; then

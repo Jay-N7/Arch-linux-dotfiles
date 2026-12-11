@@ -1,0 +1,70 @@
+# ~/.config/yazi/theme.toml — Vim's habamax colours (same palette as kitty/habamax.conf).
+# Anything not set here uses yazi's defaults, which use the terminal's 16 colours, so they already follow habamax.
+
+[mgr]
+cwd           = { fg = "#87afaf", bold = true }
+find_keyword  = { fg = "#ffaf5f", bold = true, underline = true }
+find_position = { fg = "#af87af", bold = true }
+marker_copied   = { fg = "#5faf5f", bg = "#5faf5f" }
+marker_cut      = { fg = "#d75f5f", bg = "#d75f5f" }
+marker_marked   = { fg = "#87afaf", bg = "#87afaf" }
+marker_selected = { fg = "#d7af87", bg = "#d7af87" }
+count_copied   = { fg = "#1c1c1c", bg = "#5faf5f" }
+count_cut      = { fg = "#1c1c1c", bg = "#d75f5f" }
+count_selected = { fg = "#1c1c1c", bg = "#d7af87" }
+border_style  = { fg = "#3a3a3a" }
+
+[indicator]
+parent  = { fg = "#dadada", bg = "#3a3a3a" }
+current = { fg = "#dadada", bg = "#3a3a3a", bold = true }
+preview = { underline = true }
+
+[tabs]
+active   = { fg = "#1c1c1c", bg = "#9e9e9e", bold = true }
+inactive = { fg = "#9e9e9e", bg = "#303030" }
+
+# status bar mode box: NOR teal, SEL/UNSET rose (habamax lualine colours)
+[mode]
+normal_main = { fg = "#1c1c1c", bg = "#87afaf", bold = true }
+normal_alt  = { fg = "#87afaf", bg = "#303030" }
+select_main = { fg = "#1c1c1c", bg = "#af87af", bold = true }
+select_alt  = { fg = "#af87af", bg = "#303030" }
+unset_main  = { fg = "#1c1c1c", bg = "#d75f87", bold = true }
+unset_alt   = { fg = "#d75f87", bg = "#303030" }
+
+[status]
+perm_sep   = { fg = "#585858" }
+perm_type  = { fg = "#87afaf" }
+perm_read  = { fg = "#d7af87" }
+perm_write = { fg = "#d75f5f" }
+perm_exec  = { fg = "#5faf5f" }
+progress_normal = { fg = "#87afaf", bg = "#303030" }
+progress_error  = { fg = "#d7af87", bg = "#af5f5f" }
+
+[which]
+border = { fg = "#585858" }
+cand   = { fg = "#87afaf" }
+rest   = { fg = "#585858" }
+desc   = { fg = "#af87af" }
+
+[confirm]
+border = { fg = "#585858" }
+title  = { fg = "#dadada", bold = true }
+
+[input]
+border = { fg = "#585858" }
+
+[cmp]
+border = { fg = "#585858" }
+
+[tasks]
+border  = { fg = "#585858" }
+hovered = { fg = "#ffaf5f", bold = true }
+
+[pick]
+border = { fg = "#585858" }
+active = { fg = "#ffaf5f", bold = true }
+
+[spot]
+border = { fg = "#585858" }
+title  = { fg = "#dadada", bold = true }

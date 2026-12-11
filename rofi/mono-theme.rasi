@@ -1,20 +1,19 @@
-/* ~/.config/rofi/mono-theme.rasi — monochrome (B&W) theme; icons keep their colour */
+/* ~/.config/rofi/mono-theme.rasi — habamax colours, light frame, rounded; app icons keep their colour.
+ * Same palette as kitty/habamax.conf, waybar/mono.css and nvim/colors/habamax-plus.lua.
+ */
 * {
-    base:     #000000;
-    surface:  #141414;
-    muted:    #5c5c5c;
-    subtle:   #8f8f8f;
-    text:     #e6e6e6;
-    love:     #ffffff;
-    gold:     #d9d9d9;
-    rose:     #ffffff;
-    pine:     #7a7a7a;
-    foam:     #bfbfbf;
-    iris:     #cccccc;
-    hl-low:   #1a1a1a;
-    hl-med:   #333333;
+    base:     #1c1c1c;
+    surface:  #262626;   /* search bar */
+    raised:   #3a3a3a;   /* selected row, mode chip */
+    line:     #3a3a3a;
+    muted:    #585858;
+    subtle:   #767676;
+    text:     #c7c7c7;
+    bright:   #dadada;
+    alert:    #d75f5f;
+    match:    #ffaf5f;   /* habamax PmenuMatch */
 
-    font:             "JetBrainsMono Nerd Font 11";
+    font:             "JetBrainsMono Nerd Font 9";
     background-color: transparent;
     text-color:       @text;
     margin:  0;
@@ -22,31 +21,41 @@
     spacing: 0;
 }
 
+/* centred box, framed like a focused window (2px light frame, 10px corners) */
+window {
+    location:         center;
+    anchor:           center;
+    width:            520px;
+    background-color: @base;
+    border:           2px;
+    border-color:     @bright;
+    border-radius:    10px;
+}
 
 mainbox {
-    padding:  12px;
-    spacing:  10px;
+    padding:  8px;
+    spacing:  6px;
     children: [ inputbar, message, listview, mode-switcher ];
 }
 
-/* search box: [ mode chip ][ query ] */
+/* search box: [ Apps ][ query ] */
 inputbar {
-    background-color: @hl-low;
-    border-radius:    8px;
-    padding:          8px 10px;
-    spacing:          10px;
+    background-color: @surface;
+    border-radius:    6px;
+    padding:          4px;
+    spacing:          8px;
     children:         [ prompt, entry ];
 }
 prompt {
-    background-color: @hl-med;
-    text-color:       @rose;
-    border-radius:    6px;
-    padding:          2px 8px;
+    background-color: @raised;
+    text-color:       @bright;
+    border-radius:    4px;
+    padding:          1px 7px;
 }
 entry {
     placeholder:       "Search";
     placeholder-color: @muted;
-    cursor-color:      @rose;
+    cursor-color:      @bright;
     vertical-align:    0.5;
 }
 
@@ -54,55 +63,45 @@ message { padding: 0 4px; }
 textbox { text-color: @subtle; }
 
 listview {
-    lines:        8;
+    lines:        10;
     columns:      1;
     fixed-height: false;
     dynamic:      true;
     scrollbar:    false;
-    spacing:      2px;
+    spacing:      1px;
 }
 
 element {
-    padding:       7px 10px;
-    spacing:       10px;
-    border-radius: 8px;
+    padding:       4px 8px;
+    spacing:       8px;
+    border-radius: 6px;
 }
 element normal.normal,  element alternate.normal  { text-color: @text; }
-element normal.active,  element alternate.active  { text-color: @foam; }
-element normal.urgent,  element alternate.urgent  { text-color: @love; }
-element selected.normal { background-color: @hl-med; text-color: @rose; }
-element selected.active { background-color: @hl-med; text-color: @foam; }
-element selected.urgent { background-color: @hl-med; text-color: @love; }
+element normal.active,  element alternate.active  { text-color: @bright; }
+element normal.urgent,  element alternate.urgent  { text-color: @alert; }
+element selected.normal { background-color: @raised; text-color: @bright; }
+element selected.active { background-color: @raised; text-color: @bright; }
+element selected.urgent { background-color: @raised; text-color: @alert; }
 
 element-icon {
-    size:           20px;
+    size:           16px;
     vertical-align: 0.5;
 }
 element-text {
     text-color:     inherit;
     vertical-align: 0.5;
-    highlight:      bold #ffffff;
+    highlight:      bold #ffaf5f;   /* matched letters: habamax orange */
 }
 
-mode-switcher { spacing: 4px; }
+mode-switcher {
+    spacing: 2px;
+}
 button {
-    padding:       5px 0;
+    padding:       3px 0;
     border-radius: 6px;
     text-color:    @muted;
 }
 button selected {
-    background-color: @hl-low;
-    text-color:       @iris;
-}
-
-/* dropdown: hangs from the bottom of waybar, centered under the clock */
-window {
-    location:         north;
-    anchor:           north;
-    // y-offset:         32px;     /* = waybar "height" */
-    width:            640px;
-    background-color: @base;
-    border:           0px 1px 1px 1px;
-    border-color:     @hl-med;
-    border-radius:    0px 0px 12px 12px;
+    background-color: @surface;
+    text-color:       @bright;
 }

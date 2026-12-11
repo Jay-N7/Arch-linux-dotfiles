@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hydragd
+Comment=Web app
+Exec=chromium --app="https://hydrahd.gd/"
+Icon=/home/archer/.local/share/icons/webapps/television.png
+Categories=Network;WebApp;
+
